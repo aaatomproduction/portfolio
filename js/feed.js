@@ -18,7 +18,7 @@ const STORE_KEY = "feed-likes-v2";
 let liked = new Set();
 try { liked = new Set(JSON.parse(localStorage.getItem(STORE_KEY)) || []); } catch (e) { /* private mode etc. */ }
 function persist() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify([...liked])); } catch (e) {}
+  try { localStorage.setItem(STORE_KEY, JSON.stringify([...liked])); } catch (e) { }
 }
 
 let cards = [];
@@ -267,9 +267,9 @@ document.addEventListener("keydown", (e) => {
 
   switch (e.key) {
     case "ArrowDown": case "PageDown": step(1); break;
-    case "ArrowUp":   case "PageUp":   step(-1); break;
+    case "ArrowUp": case "PageUp": step(-1); break;
     case "Home": goTo(0); break;
-    case "End":  goTo(cards.length - 1); break;
+    case "End": goTo(cards.length - 1); break;
     case " ":
       if (e.target.closest("button")) return;   // keep the native button behavior
       if (card && !e.repeat) togglePlay(card);
@@ -378,7 +378,7 @@ const indexFromHash = () => cards.findIndex((c) => "#" + encodeURIComponent(c.el
 /* The address bar follows the active post (no extra history entries) */
 function updateHash(card) {
   if (!location.hash && card.index === 0) return;      // keep the first visit's URL clean
-  try { history.replaceState(history.state, "", postUrl(card)); } catch (e) {}
+  try { history.replaceState(history.state, "", postUrl(card)); } catch (e) { }
 }
 
 window.addEventListener("hashchange", () => {
