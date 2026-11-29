@@ -260,6 +260,19 @@ button:focus-visible {
   line-clamp: 4;
   -webkit-line-clamp: 4;
   overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.date {
+  font-size: .65rem;
+  line-height: 1.45;
+  color: var(--text);
+  cursor: pointer;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  line-clamp: 1;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
 }
 
 .desc.open {
