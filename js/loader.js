@@ -48,6 +48,13 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       el.textContent = texts.querySelector(`[data-key="${el.dataset.i18n}"]`).textContent;
     });
+
+    document.querySelectorAll('a[data-self-link]').forEach((link) => {
+      const article = link.closest('article[id]');
+      if (!article) return;
+
+      link.href = `#${article.id}`;
+    })
     return texts;
   }
 
