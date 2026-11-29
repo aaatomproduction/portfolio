@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0d">
+<!-- Defaults; replaced by the values in content/<locale>.html -->
+<title>@tamaseszenyi – Vertical video feed</title>
+<meta name="description" content="Short posts by @tamaseszenyi in a full-screen vertical feed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="@tamaseszenyi – Vertical video feed">
+<meta property="og:description" content="Short posts by @tamaseszenyi in a full-screen vertical feed.">
+<!-- After publishing, set your real address and uncomment:
+<link rel="canonical" href="https://your-domain.example/">
+-->
+<link rel="stylesheet" href="css/style.css">
+<script src="js/feed.js" defer></script>
+<script src="js/loader.js" defer></script>
+</head>
+<body>
+
+<!-- Icons (defined once, reused by every post) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11.2-8.5 11.2z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M13 5l7 6.5-7 6.5v-4C8 14 5.5 16 4 19c0-6 3.5-10 9-10z"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+<h1 class="sr-only" id="page-title">@tamaseszenyi</h1>
+
+<!-- Posts are injected here from content/<locale>.html -->
+<main class="feed" id="feed" aria-busy="true"></main>
+
+<nav class="nav">
+  <button type="button" id="prev"><svg aria-hidden="true"><use href="#i-up"/></svg><span class="sr-only" data-i18n="prev"></span></button>
+  <button type="button" id="next"><svg aria-hidden="true"><use href="#i-down"/></svg><span class="sr-only" data-i18n="next"></span></button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="load-error" id="load-error" role="alert" hidden>
+  <p lang="en-US">Couldn't load the content. Open this page through a web server, not directly from a file.</p>
+  <p lang="hu-HU">A tartalom nem tölthető be. Az oldalt webszerveren keresztül nyisd meg, ne közvetlenül fájlból.</p>
+</div>
+
+<!-- Common card layout, shared by every post and language -->
+<template id="card-template">
+  <article class="card">
+    <div class="stage">
+      <div class="media"></div>
+      <div class="pause-badge" aria-hidden="true"><svg><use href="#i-play"/></svg></div>
+      <div class="meta"></div>
+      <div class="rail">
+        <button type="button" class="action like" aria-pressed="false">
+          <span class="icon"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+          <span class="sr-only" data-i18n="like"></span>
+          <span class="count"></span>
+        </button>
+        <button type="button" class="action share">
+          <span class="icon"><svg aria-hidden="true"><use href="#i-share"/></svg></span>
+          <span data-i18n="send"></span>
+        </button>
+        <button type="button" class="action sound" aria-pressed="false">
+          <span class="icon">
+            <svg class="off" aria-hidden="true"><use href="#i-muted"/></svg>
+            <svg class="on" aria-hidden="true"><use href="#i-sound"/></svg>
+          </span>
+          <span data-i18n="sound"></span>
+        </button>
+      </div>
+      <div class="progress" aria-hidden="true"><i></i></div>
+    </div>
+  </article>
+</template>
+
+<noscript><p class="load-error">Please enable JavaScript to view the feed. / A feed megtekintéséhez engedélyezd a JavaScriptet.</p></noscript>
+
+</body>
+</html>
